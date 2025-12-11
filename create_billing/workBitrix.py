@@ -309,7 +309,9 @@ async def update_billing_for_event(event:dict):
                 logger.info(f'Нет такого биллига создаем биллинг "{title}" на {dateClose}')
                 try:
 
-                    await create_billing_item(fields=fields)
+                    billingID=await create_billing_item(fields=fields)
+                    if billingID is not None:
+                        await add_billing_to_event(eventID=eventID, billingID=billingID)
                 except Exception as e:
                     logger.error(f'не удалось создать биллинг "{title}" {e}')
                     logger.error(traceback.format_exc())
